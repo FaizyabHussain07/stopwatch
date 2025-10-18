@@ -1,0 +1,133 @@
+
+:root {
+    --bg: #fcf6f6;
+    --card-start: #0f172a;
+    --card-end: #111827;
+    --accent: #ffd166;
+    --muted: #e5e7eb;
+    --success: #16d844;
+    --danger: #d64b21;
+    --primary: #0856d5;
+    --shadow: 0 8px 24px rgba(2, 6, 23, 0.12);
+    --radius: 18px;
+    --mono: 'Roboto Mono', monospace;
+}
+
+body {
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    min-height: 90vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+}
+
+
+.container {
+    width: min(220px, 30vw);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, var(--card-start), var(--card-end));
+    color: #fff;
+    border-radius: 50%;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    border: 2px solid rgba(255, 255, 255, 0.06);
+    text-align: center;
+}
+
+.container h1 {
+    margin: 8px 0 4px;
+    font-size: 1.1rem;
+    letter-spacing: 0.6px;
+    font-weight: 600;
+}
+
+
+#display {
+    font-family: var(--mono);
+    font-size: clamp(28px, 6vw, 44px);
+    margin: 6px 0 0;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.display-text {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+.btn-container {
+    display: flex;
+    gap: 10px;
+    background: transparent;
+    padding: 8px;
+    border-radius: var(--radius);
+}
+
+button {
+    min-width: 90px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(2, 6, 23, 0.08);
+}
+
+button:active {
+    transform: translateY(1px) scale(.997);
+}
+
+button:focus {
+    outline: 3px solid rgba(0, 0, 0, 0.08);
+    outline-offset: 2px;
+}
+
+#start {
+    background: linear-gradient(180deg, var(--success), #0ab043);
+}
+
+#stop {
+    background: linear-gradient(180deg, var(--danger), #c43a18);
+}
+
+#reset {
+    background: linear-gradient(180deg, var(--primary), #053fb8);
+}
+
+#start:hover,
+#stop:hover,
+#reset:hover {
+    transform: translateY(-3px);
+}
+
+@media (max-width:420px) {
+    .container {
+        width: 82vw;
+    }
+
+    .btn-container {
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+}
